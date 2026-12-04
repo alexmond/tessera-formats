@@ -1,0 +1,9 @@
+[extension]
+name = "tessera"
+version = "0.1.0"
+versionCityJSON = "2.0"
+description = "Evidence, probability and sources for each object of a reconstructed historical city model (the Tessera model format)."
+authors = ["Alexander Mondshain"]
+repository = "https://github.com/alexmond/tessera-formats"
+keywords = ["archaeology", "reconstruction", "evidence", "probability", "uncertainty", "sources"]
+license = "MIT"
