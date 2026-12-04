@@ -118,7 +118,7 @@
   "processional_routes": {},
   "street_geometry": "DEMO: schematic lines placed by hand",
   "z": "metres above sea level on the invented terrain, interpolated on the terrain TIN",
-  "terrain": "research/model/tables/terrain.json",
+  "terrain": "invented ground of the demo town (not included)",
   "disclaimer": "DEMO, not data. Positions, sizes and probabilities are invented to test the pipeline.",
   "height_rules": {
    "solid_base": "lowest ground under the footprint minus 1.0 m",

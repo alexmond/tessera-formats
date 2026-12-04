@@ -18,9 +18,10 @@ made in the core and published again.
   `extension.toml`, README, licence and an example whose attributes carry the '+' prefix.
 - `schemas/0.1.0/tessera-model-v001.schema.json`: the JSON Schema.
 - `docs/attributes.md`: the attribute reference.
-- `examples/`: the demo town as built, in GeoJSON (`demo-town.geojson`) and CityJSON (`demo-town.city.json`), with plain
+- `examples/`: the demo town built by the Tessera core, in GeoJSON (`demo-town.geojson`) and CityJSON (`demo-town.city.json`), with plain
   attribute names.
 - `.github/workflows/validate.yml`: validates every example on each push and pull request.
+- `CHANGELOG.md`: the published versions, newest first; breaking changes are marked.
 
 ## Validate a file
 

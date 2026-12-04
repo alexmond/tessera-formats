@@ -28,3 +28,11 @@ Extension.
 ## Attributes
 
 Each attribute's type, allowed values, unit and evidence rule: `docs/attributes.md` in https://github.com/alexmond/tessera-formats.
+
+## Address
+
+This version's address is https://alexmond.github.io/tessera-formats/extensions/tessera/0.1.0/tessera.ext.json
+
+It keeps that address. If the CityJSON Extensions registry (https://github.com/cityjson/extensions) takes the Extension
+in, a new version will be published at `https://cityjson.github.io/extensions/tessera/{version}/tessera.ext.json`
+(`{version}` is that new version).

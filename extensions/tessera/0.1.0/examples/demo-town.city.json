@@ -36,9 +36,9 @@
    0.0
   ],
   "vertexCRS": "local east-north metres from the model origin (geographicalAnchorWGS84); z is metres above sea level on the invented terrain",
-  "source": "build/demo-town.geojson",
+  "source": "examples/demo-town.geojson",
   "probability": "Every CityObject has p_exists, p_tier and p_basis, and the levels and probabilities of position and shape (p_position, p_shape). DEMO values.",
-  "terrain": "research/model/tables/terrain.json",
+  "terrain": "invented ground of the demo town (not included)",
   "disclaimer": "DEMO, not data.",
   "tessera_format": {
    "format": "tessera-model-v001",
