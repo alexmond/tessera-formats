@@ -19,7 +19,7 @@ jobs:
           python-version: "3.12"
       - name: Install the validators (pinned versions)
         run: |
-          cargo install cjval --version 0.10.0 --locked
+          cargo install cjval --version 0.10.0 --locked --features build-binary
           pip install jsonschema==4.23.0
       - name: CityJSON examples with the Extension (cjval)
         shell: python

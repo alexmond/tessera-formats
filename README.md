@@ -26,7 +26,7 @@ made in the core and published again.
 
 ### CityJSON, with the Extension
 
-Use [cjval](https://github.com/cityjson/cjval) (`cargo install cjval`). `-e` reads the Extension from this repository
+Use [cjval](https://github.com/cityjson/cjval) (`cargo install cjval --features build-binary`). `-e` reads the Extension from this repository
 instead of downloading it.
 
 ```
