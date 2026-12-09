@@ -36,7 +36,7 @@ One row per field of the Tessera model. The columns:
 - **Timeline**: the keys of the timeline format `tessera-timeline-v001` that carry the same idea, and where each sits (city file, site file, event, version). The timeline format is not published as a schema yet; this column is read from the core's timeline rules.
 - **Type** and **Unit**: the value's JSON type and its unit (read from the name's suffix).
 
-`none`: the encoding has no such field. `(not in the demo town)`: the format allows the name, but the demo town's built files (`examples/`) do not hold it. A timeline link marked `ai_found` is a judgement no test decides; a person has not checked it yet. `(same idea, another form)`: the timeline key carries the idea in another form than the model field (a timeline citation names pages and web addresses; the model's `sources` lists source ids only).
+`none`: the encoding has no such field. `(not in the demo town)`: the format allows the name, but the demo town's built files (`model/examples/`) do not hold it. A timeline link marked `ai_found` is a judgement no test decides; a person has not checked it yet. `(same idea, another form)`: the timeline key carries the idea in another form than the model field (a timeline citation names pages and web addresses; the model's `sources` lists source ids only).
 
 <a id="2-fields"></a>
 

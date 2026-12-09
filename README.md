@@ -22,12 +22,16 @@ made in the core and published again.
   `tessera-model.geojson.schema.json` (GeoJSON).
 - `model/docs/`: the specification pages (`cityjson.md`, `geojson.md`, `comparison.md`), the attribute reference
   `model/docs/attributes.md` and `pages.json` (the list of pages, for the Tessera site).
-- `extensions/tessera/0.1.0/`, `schemas/0.1.0/` and `docs/attributes.md`: the first published version (extension,
-  JSON Schema and attribute reference), kept at their own addresses and never changed.
-- `examples/`: the demo town built by the Tessera core, in GeoJSON (`demo-town.geojson`) and CityJSON (`demo-town.city.json`), with plain
+- `model/extensions/tessera/0.1.0/`, `model/schemas/0.1.0/` and `model/docs/0.1.0/attributes.md`: the
+  first published version (extension, JSON Schema and attribute reference), never changed. The frozen 0.1.0 files still
+  name their first address inside (their bytes never change); that address no longer answers.
+- `model/examples/`: the demo town built by the Tessera core, in GeoJSON (`demo-town.geojson`) and CityJSON (`demo-town.city.json`), with plain
   attribute names.
 - `.github/workflows/validate.yml`: validates every example on each push and pull request.
 - `CHANGELOG.md`: the published versions, newest first; breaking changes are marked.
+
+Nothing else sits at the repository root: every format file is under `model/`. Before this layout the 0.1.0
+files and the examples sat at the root; they moved into `model/` unchanged (`CHANGELOG.md`, "Repository layout").
 
 ## Validate a file
 
@@ -48,18 +52,18 @@ Extension.
 
 Any JSON Schema (draft 2020-12) validator works. Use the schema of the file's encoding: `model/schemas/0.2.0/tessera-model.geojson.schema.json` for a
 GeoJSON file, `model/schemas/0.2.0/tessera-model.cityjson.schema.json` for a CityJSON file. The schemas read plain attribute names (the files in
-`examples/`), not the '+' form.
+`model/examples/`), not the '+' form.
 
 With Python [jsonschema](https://pypi.org/project/jsonschema/) (`pip install jsonschema`):
 
 ```
-python3 -c 'import json, sys, jsonschema; jsonschema.validate(json.load(open(sys.argv[1])), json.load(open(sys.argv[2]))); print("valid")' examples/demo-town.geojson model/schemas/0.2.0/tessera-model.geojson.schema.json
+python3 -c 'import json, sys, jsonschema; jsonschema.validate(json.load(open(sys.argv[1])), json.load(open(sys.argv[2]))); print("valid")' model/examples/demo-town.geojson model/schemas/0.2.0/tessera-model.geojson.schema.json
 ```
 
 With yj-schema-validator (Java):
 
 ```
-java -jar yj-schema-validator.jar examples/demo-town.city.json --schema=model/schemas/0.2.0/tessera-model.cityjson.schema.json
+java -jar yj-schema-validator.jar model/examples/demo-town.city.json --schema=model/schemas/0.2.0/tessera-model.cityjson.schema.json
 ```
 
 ## Licence

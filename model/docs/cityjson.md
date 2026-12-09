@@ -108,7 +108,7 @@ A file built by the Tessera core has a member `tessera_format` in its `metadata`
 }
 ```
 
-The main file the Tessera core builds is in a local frame (metres round the model's origin). It has no `referenceSystem` yet; its `metadata.vertexCRS` says in words how its coordinates are measured. The demo town in `examples/demo-town.city.json` is such a file. A publication copy, reprojected to a national grid, names its coordinate reference system in `metadata.referenceSystem`, as CityJSON defines it (an OGC URL, `https://www.opengis.net/def/crs/EPSG/0/<code>`).
+The main file the Tessera core builds is in a local frame (metres round the model's origin). It has no `referenceSystem` yet; its `metadata.vertexCRS` says in words how its coordinates are measured. The demo town in `model/examples/demo-town.city.json` is such a file. A publication copy, reprojected to a national grid, names its coordinate reference system in `metadata.referenceSystem`, as CityJSON defines it (an OGC URL, `https://www.opengis.net/def/crs/EPSG/0/<code>`).
 
 <a id="3-3-city-objects"></a>
 
@@ -152,7 +152,7 @@ The demo town holds 10 City Objects: 1 `Building`, 3 `BuildingConstructiveElemen
 
 In the plain-name form every attribute carries its own name. The JSON Schema `model/schemas/0.2.0/tessera-model.cityjson.schema.json` (draft 2020-12, `$id` https://alexmond.github.io/tessera-formats/model/schemas/0.2.0/tessera-model.cityjson.schema.json) checks this. Any JSON Schema validator works.
 
-The example `examples/demo-town.city.json` is in this form.
+The example `model/examples/demo-town.city.json` is in this form.
 
 <a id="4-2-the-form-of-publication-copies"></a>
 
