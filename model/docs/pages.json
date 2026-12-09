@@ -1,0 +1,38 @@
+{
+ "format": "v001",
+ "extension_version": "0.2.0",
+ "pages": [
+  {
+   "title": "Tessera model format: CityJSON",
+   "slug": "cityjson",
+   "order": 1,
+   "path": "model/docs/cityjson.md",
+   "hub_path": "/standard/model/cityjson/",
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/0.2.0/model/docs/cityjson.md"
+  },
+  {
+   "title": "Tessera model format: GeoJSON",
+   "slug": "geojson",
+   "order": 2,
+   "path": "model/docs/geojson.md",
+   "hub_path": "/standard/model/geojson/",
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/0.2.0/model/docs/geojson.md"
+  },
+  {
+   "title": "Tessera model format: CityJSON, GeoJSON and the timeline side by side",
+   "slug": "comparison",
+   "order": 3,
+   "path": "model/docs/comparison.md",
+   "hub_path": "/standard/model/comparison/",
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/0.2.0/model/docs/comparison.md"
+  },
+  {
+   "title": "Tessera attribute reference",
+   "slug": "attributes",
+   "order": 4,
+   "path": "model/docs/attributes.md",
+   "hub_path": "/standard/model/attributes/",
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/0.2.0/model/docs/attributes.md"
+  }
+ ]
+}
