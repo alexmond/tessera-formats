@@ -1598,7 +1598,7 @@ Time: the version links of a time-based model, version_of and the window valid_f
 - Evidence rule: none
 - Kinds: *
 - Module: temporal
-- Description: The timeline site this object is a version of (an object version's id is <object>~<version>; an object with one version keeps its plain id).
+- Description: The timeline site this object is a version of (an object version's id is `<object>~<version>`; an object with one version keeps its plain id).
 
 ### `valid_from`
 

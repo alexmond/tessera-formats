@@ -8,7 +8,7 @@
    "order": 1,
    "path": "model/docs/cityjson.md",
    "hub_path": "/standard/model/cityjson/",
-   "github_url": "https://github.com/alexmond/tessera-formats/blob/0.3.0/model/docs/cityjson.md"
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/docs/cityjson.md"
   },
   {
    "title": "Tessera model format: GeoJSON",
@@ -16,7 +16,7 @@
    "order": 2,
    "path": "model/docs/geojson.md",
    "hub_path": "/standard/model/geojson/",
-   "github_url": "https://github.com/alexmond/tessera-formats/blob/0.3.0/model/docs/geojson.md"
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/docs/geojson.md"
   },
   {
    "title": "Tessera model format: CityJSON, GeoJSON and the timeline side by side",
@@ -24,7 +24,7 @@
    "order": 3,
    "path": "model/docs/comparison.md",
    "hub_path": "/standard/model/comparison/",
-   "github_url": "https://github.com/alexmond/tessera-formats/blob/0.3.0/model/docs/comparison.md"
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/docs/comparison.md"
   },
   {
    "title": "Tessera model format: validation rules",
@@ -32,7 +32,7 @@
    "order": 4,
    "path": "model/docs/rules.md",
    "hub_path": "/standard/model/rules/",
-   "github_url": "https://github.com/alexmond/tessera-formats/blob/0.3.0/model/docs/rules.md"
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/docs/rules.md"
   },
   {
    "title": "Tessera attribute reference",
@@ -40,7 +40,7 @@
    "order": 5,
    "path": "model/docs/attributes.md",
    "hub_path": "/standard/model/attributes/",
-   "github_url": "https://github.com/alexmond/tessera-formats/blob/0.3.0/model/docs/attributes.md"
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/docs/attributes.md"
   }
  ]
 }
