@@ -1,0 +1,10 @@
+[extension]
+name = "tessera_temporal"
+version = "0.3.0"
+versionCityJSON = "2.0"
+description = "The version links of a time-based reconstructed city model: which object a version belongs to, and its window of years (the Tessera model format; used beside the tessera Extension)."
+authors = ["Alexander Mondshain"]
+repository = "https://github.com/alexmond/tessera-formats"
+# doi = ["https://doi.org/..."]   (no DOI yet)
+keywords = ["archaeology", "reconstruction", "evidence", "probability", "uncertainty", "sources"]
+license = "MIT"

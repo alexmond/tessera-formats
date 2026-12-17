@@ -20,8 +20,14 @@
    {
     "id": "demo-house",
     "name": "Demo house",
-    "sources": "S0",
-    "p_exists": 0.5
+    "assessment": {
+     "object": {
+      "sources": [
+       "S0"
+      ],
+      "p": 0.5
+     }
+    }
    }
   ],
   "structures": {
@@ -143,35 +149,64 @@
     "kind": "building",
     "shape": "box",
     "cityjson_type": "Building",
-    "period_built": "demo",
-    "evidence": "hypothesis",
+    "dating": {
+     "earliest": -100,
+     "latest": 100,
+     "evidence": "hypothesis",
+     "sources": [
+      "S0"
+     ],
+     "basis": "DEMO, not data: an invented window"
+    },
+    "assessment": {
+     "object": {
+      "evidence": "hypothesis",
+      "sources": [
+       "S0"
+      ],
+      "p": 0.5,
+      "basis": "DEMO, not data: invented object to test the pipeline",
+      "tier": "possible"
+     },
+     "height": {
+      "evidence": "hypothesis",
+      "note": "(demo)",
+      "level": 4,
+      "level_basis": "rule default (certainty rule v001 (the core's default values); provisional, to be tested on your own data): height 4 from height_evidence ('hypothesis')"
+     },
+     "footprint": {
+      "method": "schematic: invented footprint",
+      "level": 4,
+      "level_basis": "rule default (certainty rule v001 (the core's default values); provisional, to be tested on your own data): footprint 4 from footprint_method ('schematic')"
+     },
+     "position": {
+      "method": "schematic: placed by hand",
+      "level": 4,
+      "tolerance_m": 75,
+      "p": 0.3,
+      "level_basis": "rule default (certainty rule v001 (the core's default values); provisional, to be tested on your own data): position 4 from position_method ('schematic')"
+     },
+     "floor": {
+      "measured": "rule_derived",
+      "basis": "terrain"
+     },
+     "shape": {
+      "level": 4,
+      "p": 0.25
+     }
+    },
     "roof": "flat",
     "roofType": "flat",
     "visible_in_panorama": "secondary",
-    "sources": "S0",
-    "anachronism_note": "",
     "height_m": 6.0,
-    "height_evidence": "hypothesis (demo)",
     "footprint_ew_m": 16.0,
     "footprint_ns_m": 14.0,
     "notes": "DEMO, not data: invented object to test the pipeline",
-    "p_exists": 0.5,
-    "p_basis": "DEMO, not data: invented object to test the pipeline",
-    "footprint_method": "schematic: invented footprint",
-    "position_method": "schematic: placed by hand",
-    "ground_min_z_m": 100.06,
-    "ground_max_z_m": 100.1,
-    "base_z_m": 99.06,
-    "top_z_m": 103.65,
-    "p_tier": "possible",
-    "position_level": 4,
-    "position_tolerance_m": 75,
-    "p_position": 0.3,
-    "footprint_level": 4,
-    "height_level": 4,
-    "shape_level": 4,
-    "p_shape": 0.25,
-    "certainty_basis": "rule default (certainty rule v001 (the core's default values); provisional, to be tested on your own data): position 4 from position_method ('schematic'); footprint 4 from footprint_method ('schematic'); height 4 from height_evidence ('hypothesis')"
+    "ground_min_asl_m": 100.06,
+    "ground_max_asl_m": 100.1,
+    "base_height_m": -1.02,
+    "top_height_m": 3.57,
+    "ref_asl_m": 100.08
    },
    "geometry": {
     "type": "Polygon",
@@ -215,29 +250,50 @@
     "model_date": "undated, demo",
     "id": "demo-street-south",
     "name": "Demo street: south half",
-    "street_id": "demo-street",
+    "street": {
+     "street_id": "demo-street",
+     "street_kind": "street",
+     "surface_height_m": 0.15,
+     "colonnade": "none"
+    },
     "kind": "street",
-    "street_kind": "street",
     "cityjson_type": "Road",
     "legacy_id": "",
-    "geometry_source": "schematic",
-    "surface_offset_m": 0.15,
-    "p_tier": "probable",
-    "p_exists": 0.75,
-    "p_basis": "DEMO, not data: invented object to test the pipeline",
-    "sources": "S0",
-    "width_m": 10,
-    "width_evidence": "hypothesis (demo)",
-    "colonnade": "none",
-    "colonnade_evidence": "hypothesis (demo)",
-    "geometry_basis": "schematic (demo)",
-    "position_level": 4,
-    "position_tolerance_m": 75,
-    "p_position": 0.3,
-    "footprint_level": 4,
-    "shape_level": 4,
-    "p_shape": 0.25,
-    "certainty_basis": "rule default (certainty rule v001 (the core's default values); provisional, to be tested on your own data): position 4 from geometry_basis ('schematic'); footprint 4 from width_evidence ('hypothesis')"
+    "assessment": {
+     "position": {
+      "source_kind": "schematic",
+      "level": 4,
+      "tolerance_m": 75,
+      "p": 0.3,
+      "level_basis": "rule default (certainty rule v001 (the core's default values); provisional, to be tested on your own data): position 4 from geometry_basis ('schematic')"
+     },
+     "object": {
+      "tier": "probable",
+      "p": 0.75,
+      "basis": "DEMO, not data: invented object to test the pipeline",
+      "sources": [
+       "S0"
+      ]
+     },
+     "width": {
+      "evidence": "hypothesis",
+      "note": "(demo)"
+     },
+     "colonnade": {
+      "evidence": "hypothesis",
+      "note": "(demo)"
+     },
+     "footprint": {
+      "method": "schematic (demo)",
+      "level": 4,
+      "level_basis": "rule default (certainty rule v001 (the core's default values); provisional, to be tested on your own data): footprint 4 from width_evidence ('hypothesis')"
+     },
+     "shape": {
+      "level": 4,
+      "p": 0.25
+     }
+    },
+    "width_m": 10
    },
    "geometry": {
     "type": "LineString",
@@ -509,29 +565,50 @@
     "model_date": "undated, demo",
     "id": "demo-street-north",
     "name": "Demo street: north half",
-    "street_id": "demo-street",
+    "street": {
+     "street_id": "demo-street",
+     "street_kind": "street",
+     "surface_height_m": 0.15,
+     "colonnade": "none"
+    },
     "kind": "street",
-    "street_kind": "street",
     "cityjson_type": "Road",
     "legacy_id": "",
-    "geometry_source": "schematic",
-    "surface_offset_m": 0.15,
-    "p_tier": "probable",
-    "p_exists": 0.75,
-    "p_basis": "DEMO, not data: invented object to test the pipeline",
-    "sources": "S0",
-    "width_m": 10,
-    "width_evidence": "hypothesis (demo)",
-    "colonnade": "none",
-    "colonnade_evidence": "hypothesis (demo)",
-    "geometry_basis": "schematic (demo)",
-    "position_level": 4,
-    "position_tolerance_m": 75,
-    "p_position": 0.3,
-    "footprint_level": 4,
-    "shape_level": 4,
-    "p_shape": 0.25,
-    "certainty_basis": "rule default (certainty rule v001 (the core's default values); provisional, to be tested on your own data): position 4 from geometry_basis ('schematic'); footprint 4 from width_evidence ('hypothesis')"
+    "assessment": {
+     "position": {
+      "source_kind": "schematic",
+      "level": 4,
+      "tolerance_m": 75,
+      "p": 0.3,
+      "level_basis": "rule default (certainty rule v001 (the core's default values); provisional, to be tested on your own data): position 4 from geometry_basis ('schematic')"
+     },
+     "object": {
+      "tier": "probable",
+      "p": 0.75,
+      "basis": "DEMO, not data: invented object to test the pipeline",
+      "sources": [
+       "S0"
+      ]
+     },
+     "width": {
+      "evidence": "hypothesis",
+      "note": "(demo)"
+     },
+     "colonnade": {
+      "evidence": "hypothesis",
+      "note": "(demo)"
+     },
+     "footprint": {
+      "method": "schematic (demo)",
+      "level": 4,
+      "level_basis": "rule default (certainty rule v001 (the core's default values); provisional, to be tested on your own data): footprint 4 from width_evidence ('hypothesis')"
+     },
+     "shape": {
+      "level": 4,
+      "p": 0.25
+     }
+    },
+    "width_m": 10
    },
    "geometry": {
     "type": "LineString",
@@ -803,26 +880,44 @@
     "model_date": "undated, demo",
     "id": "demo-square",
     "name": "Demo square: the square",
-    "street_id": "demo-square",
+    "square": {
+     "street_id": "demo-square",
+     "street_kind": "square",
+     "surface_height_m": 0.15
+    },
     "kind": "square",
-    "street_kind": "square",
     "cityjson_type": "TransportSquare",
     "legacy_id": "",
-    "geometry_source": "schematic",
-    "surface_offset_m": 0.15,
-    "p_tier": "possible",
-    "p_exists": 0.45,
-    "p_basis": "DEMO, not data: invented object to test the pipeline",
-    "sources": "S0",
-    "width_evidence": "hypothesis (demo)",
-    "geometry_basis": "schematic (demo)",
-    "position_level": 4,
-    "position_tolerance_m": 75,
-    "p_position": 0.3,
-    "footprint_level": 4,
-    "shape_level": 4,
-    "p_shape": 0.25,
-    "certainty_basis": "rule default (certainty rule v001 (the core's default values); provisional, to be tested on your own data): position 4 from geometry_basis ('schematic'); footprint 4 from width_evidence ('hypothesis')"
+    "assessment": {
+     "position": {
+      "source_kind": "schematic",
+      "level": 4,
+      "tolerance_m": 75,
+      "p": 0.3,
+      "level_basis": "rule default (certainty rule v001 (the core's default values); provisional, to be tested on your own data): position 4 from geometry_basis ('schematic')"
+     },
+     "object": {
+      "tier": "possible",
+      "p": 0.45,
+      "basis": "DEMO, not data: invented object to test the pipeline",
+      "sources": [
+       "S0"
+      ]
+     },
+     "width": {
+      "evidence": "hypothesis",
+      "note": "(demo)"
+     },
+     "footprint": {
+      "method": "schematic (demo)",
+      "level": 4,
+      "level_basis": "rule default (certainty rule v001 (the core's default values); provisional, to be tested on your own data): footprint 4 from width_evidence ('hypothesis')"
+     },
+     "shape": {
+      "level": 4,
+      "p": 0.25
+     }
+    }
    },
    "geometry": {
     "type": "Polygon",
@@ -966,27 +1061,50 @@
     "model_date": "undated, demo",
     "id": "mosaic-demo-house",
     "kind": "mosaic",
-    "cityjson_type": "OtherConstruction",
-    "surface_offset_m": 0.08,
+    "cityjson_type": "BuildingConstructiveElement",
+    "surface_height_m": 0.08,
     "name": "Demo mosaic floor (the room of the demo house)",
-    "in_object": "demo-house",
+    "mosaic": {
+     "in_object": "demo-house"
+    },
     "notes": "DEMO, not data: invented object to test the pipeline",
-    "mosaic_date": "DEMO, not data (S0)",
+    "dating": {
+     "earliest": -100,
+     "latest": 100,
+     "evidence": "hypothesis",
+     "sources": [
+      "S0"
+     ],
+     "basis": "DEMO, not data: an invented window"
+    },
     "area_m2": 48.0,
-    "evidence": "hypothesis",
-    "sources": "S0",
-    "p_exists": 0.5,
-    "p_basis": "DEMO, not data: invented object to test the pipeline",
-    "position_method": "hypothesis: DEMO, not data (S0)",
-    "footprint_method": "hypothesis: DEMO, not data (S0)",
-    "p_tier": "possible",
-    "position_level": 4,
-    "position_tolerance_m": 75,
-    "p_position": 0.3,
-    "footprint_level": 4,
-    "shape_level": 4,
-    "p_shape": 0.25,
-    "certainty_basis": "rule default (certainty rule v001 (the core's default values); provisional, to be tested on your own data): position 4 from position_method ('hypothesis'); footprint 4 from footprint_method ('hypothesis')"
+    "assessment": {
+     "object": {
+      "evidence": "hypothesis",
+      "sources": [
+       "S0"
+      ],
+      "p": 0.5,
+      "basis": "DEMO, not data: invented object to test the pipeline",
+      "tier": "possible"
+     },
+     "position": {
+      "method": "hypothesis: DEMO, not data (S0)",
+      "level": 4,
+      "tolerance_m": 75,
+      "p": 0.3,
+      "level_basis": "rule default (certainty rule v001 (the core's default values); provisional, to be tested on your own data): position 4 from position_method ('hypothesis')"
+     },
+     "footprint": {
+      "method": "hypothesis: DEMO, not data (S0)",
+      "level": 4,
+      "level_basis": "rule default (certainty rule v001 (the core's default values); provisional, to be tested on your own data): footprint 4 from footprint_method ('hypothesis')"
+     },
+     "shape": {
+      "level": 4,
+      "p": 0.25
+     }
+    }
    },
    "geometry": {
     "type": "Polygon",
@@ -1022,17 +1140,13 @@
    }
   }
  ],
+ "sources": {
+  "S0": {
+   "cite": "Demo, not a source. Used only by the invented demo tables. Delete this row when the last demo table is replaced."
+  }
+ },
  "tessera_format": {
-  "format": "tessera-model-v001",
-  "modules": [
-   "interiors",
-   "mosaics",
-   "excavation",
-   "materials",
-   "porticos",
-   "water",
-   "plan3d",
-   "ground"
-  ]
+  "name": "tessera",
+  "version": "0.3.0"
  }
 }

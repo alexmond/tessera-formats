@@ -2,12 +2,15 @@
 
 The Tessera model format describes reconstructed historical city models: for each object, how sure the model is that it
 existed, where it stood and what shape it had (probabilities and evidence levels, and an evidence word where the model gives one), and which sources say so.
-This repository holds format v001 as:
+This repository holds format 0.3.0 as:
 
 - two JSON Schemas (draft 2020-12), one for model files in CityJSON and one for model files in GeoJSON;
-- a CityJSON Extension, `tessera` 0.2.0, in the layout of the CityJSON Extensions registry;
+- two CityJSON Extensions in the layout of the CityJSON Extensions registry: `tessera` 0.3.0 (the evidence, the
+  kinds and their own fields) and `tessera_temporal` 0.3.0 (the version links of a time-based model);
 - the specification, one page per encoding: [CityJSON](model/docs/cityjson.md) and [GeoJSON](model/docs/geojson.md),
   and [a comparison](model/docs/comparison.md) of every field in CityJSON, GeoJSON and the timeline format;
+- [the validation rules](model/docs/rules.md): what a file must keep beyond its schemas, and the optional quality
+  profile;
 - an attribute reference: each attribute's type, allowed values, unit and evidence rule;
 - examples: an invented demo town (no real place), built by the Tessera core.
 
@@ -16,15 +19,20 @@ made in the core and published again.
 
 ## Folder layout
 
-- `model/extensions/tessera/0.2.0/`: the CityJSON Extension (`tessera.ext.json`) with its
-  `extension.toml`, README, licence and an example whose attributes carry the '+' prefix.
-- `model/schemas/0.2.0/`: the JSON Schemas, `tessera-model.cityjson.schema.json` (CityJSON) and
-  `tessera-model.geojson.schema.json` (GeoJSON).
-- `model/docs/`: the specification pages (`cityjson.md`, `geojson.md`, `comparison.md`), the attribute reference
-  `model/docs/attributes.md` and `pages.json` (the list of pages, for the Tessera site).
-- `model/extensions/tessera/0.1.0/`, `model/schemas/0.1.0/` and `model/docs/0.1.0/attributes.md`: the
-  first published version (extension, JSON Schema and attribute reference), never changed. The frozen 0.1.0 files still
-  name their first address inside (their bytes never change); that address no longer answers.
+- `model/extensions/tessera/0.3.0/`: the CityJSON Extension `tessera` (`tessera.ext.json`) with its `extension.toml`, README,
+  licence and an example whose attributes carry the '+' prefix.
+- `model/extensions/tessera-temporal/0.3.0/`: the CityJSON Extension `tessera_temporal` (`tessera-temporal.ext.json`), laid out the same way. A file that uses
+  version links names both Extensions.
+- `model/schemas/0.3.0/`: the JSON Schemas, `tessera-model.cityjson.schema.json` (CityJSON) and
+  `tessera-model.geojson.schema.json` (GeoJSON), and `format.json`: the facts a validator needs that no schema says (the
+  `tessera_format` stamp a file carries, the plan twins, which are checked as the object they copy, CityJSON's own attribute names, and the kinds table of the rule
+  on each object's type and parent), and `rules.json`: the validation rules of `rules.md` as data (each rule's id, a
+  short name, its text and what to change in the file to meet it).
+- `model/docs/`: the specification pages (`cityjson.md`, `geojson.md`, `comparison.md`, `rules.md`), the attribute reference
+  `model/docs/attributes.md` and `pages.json` (the list of pages, for the Tessera site). They describe format 0.3.0.
+- the earlier versions (0.1.0, 0.2.0), never changed: `model/extensions/tessera/0.1.0/`, `model/extensions/tessera/0.2.0/`,
+  `model/schemas/0.1.0/`, `model/schemas/0.2.0/` and `model/docs/0.1.0/attributes.md`. The frozen 0.1.0 files still name their first address inside (their bytes never change);
+  that address no longer answers. The pages of an earlier version are in this repository's history (its tag).
 - `model/examples/`: the demo town built by the Tessera core, in GeoJSON (`demo-town.geojson`) and CityJSON (`demo-town.city.json`), with plain
   attribute names.
 - `.github/workflows/validate.yml`: validates every example on each push and pull request.
@@ -35,35 +43,44 @@ files and the examples sat at the root; they moved into `model/` unchanged (`CHA
 
 ## Validate a file
 
-### CityJSON, with the Extension
+### CityJSON, with the Extensions
 
-Use [cjval](https://github.com/cityjson/cjval) (`cargo install cjval --features build-binary`). `-e` reads the Extension from this repository
-instead of downloading it.
+Validate with [tessera-tools](https://github.com/alexmond/tessera-tools) 0.1.0 (Java 21 or later; `tessera-tools-0.1.0.jar` from
+its release). `--only cjval` runs its CityJSON check. `-e` reads an Extension from this repository instead of the copy inside
+the tool; give one `-e` for each Extension the file names in its `extensions` member:
 
 ```
-cjval model/extensions/tessera/0.2.0/examples/demo-town.city.json -e model/extensions/tessera/0.2.0/tessera.ext.json
+java -jar tessera-tools-0.1.0.jar model/extensions/tessera/0.3.0/examples/demo-town.city.json --only cjval -e model/extensions/tessera/0.3.0/tessera.ext.json
 ```
 
-An attribute is checked against the Extension only when it carries the '+' prefix (CityJSON's rule). A Tessera attribute
-written without '+' is not checked. CityJSON's own attributes (`measuredHeight`, `roofType`) keep their names and are not in the
+Plain [cjval](https://github.com/cityjson/cjval) with the same `-e` files also accepts these files.
+
+An attribute is checked against an Extension only when it carries the '+' prefix (CityJSON's rule). A Tessera attribute
+written without '+' is not checked. CityJSON's own attributes (`measuredHeight`, `roofType`) keep their names and are in no
 Extension.
+
+A file with version links names both Extensions:
+
+```
+java -jar tessera-tools-0.1.0.jar model/extensions/tessera-temporal/0.3.0/examples/time-example.city.json --only cjval -e model/extensions/tessera/0.3.0/tessera.ext.json -e model/extensions/tessera-temporal/0.3.0/tessera-temporal.ext.json
+```
 
 ### GeoJSON or CityJSON, with the JSON Schema
 
-Any JSON Schema (draft 2020-12) validator works. Use the schema of the file's encoding: `model/schemas/0.2.0/tessera-model.geojson.schema.json` for a
-GeoJSON file, `model/schemas/0.2.0/tessera-model.cityjson.schema.json` for a CityJSON file. The schemas read plain attribute names (the files in
+Any JSON Schema (draft 2020-12) validator works. Use the schema of the file's encoding: `model/schemas/0.3.0/tessera-model.geojson.schema.json` for a
+GeoJSON file, `model/schemas/0.3.0/tessera-model.cityjson.schema.json` for a CityJSON file. The schemas read plain attribute names (the files in
 `model/examples/`), not the '+' form.
 
 With Python [jsonschema](https://pypi.org/project/jsonschema/) (`pip install jsonschema`):
 
 ```
-python3 -c 'import json, sys, jsonschema; jsonschema.validate(json.load(open(sys.argv[1])), json.load(open(sys.argv[2]))); print("valid")' model/examples/demo-town.geojson model/schemas/0.2.0/tessera-model.geojson.schema.json
+python3 -c 'import json, sys, jsonschema; jsonschema.validate(json.load(open(sys.argv[1])), json.load(open(sys.argv[2]))); print("valid")' model/examples/demo-town.geojson model/schemas/0.3.0/tessera-model.geojson.schema.json
 ```
 
 With yj-schema-validator (Java):
 
 ```
-java -jar yj-schema-validator.jar model/examples/demo-town.city.json --schema=model/schemas/0.2.0/tessera-model.cityjson.schema.json
+java -jar yj-schema-validator.jar model/examples/demo-town.city.json --schema=model/schemas/0.3.0/tessera-model.cityjson.schema.json
 ```
 
 ## Licence

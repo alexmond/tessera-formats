@@ -1,0 +1,166 @@
+{
+ "type": "CityJSON",
+ "version": "2.0",
+ "extensions": {
+  "tessera": {
+   "url": "https://alexmond.github.io/tessera-formats/model/extensions/tessera/0.3.0/tessera.ext.json",
+   "version": "0.3.0"
+  },
+  "tessera_temporal": {
+   "url": "https://alexmond.github.io/tessera-formats/model/extensions/tessera-temporal/0.3.0/tessera-temporal.ext.json",
+   "version": "0.3.0"
+  }
+ },
+ "metadata": {
+  "title": "Example of a time-based model (invented)",
+  "tessera_format": {
+   "name": "tessera",
+   "version": "0.3.0"
+  }
+ },
+ "transform": {
+  "scale": [
+   1,
+   1,
+   1
+  ],
+  "translate": [
+   0,
+   0,
+   0
+  ]
+ },
+ "vertices": [],
+ "+sources": {
+  "S1": {
+   "cite": "Invented example source (no real publication)."
+  },
+  "S2": {
+   "cite": "Invented example plan (no real publication)."
+  }
+ },
+ "CityObjects": {
+  "EX1~1": {
+   "type": "Building",
+   "attributes": {
+    "+name": "Example hall, phase 1",
+    "+kind": "building",
+    "+model_date": "example date",
+    "+footprint_ns_m": 20,
+    "+footprint_ew_m": 12,
+    "+height_m": 9,
+    "+shape": "box",
+    "+ref_asl_m": 50.0,
+    "+assessment": {
+     "object": {
+      "evidence": "documented",
+      "note": "a source describes the hall (invented).",
+      "p": 0.8,
+      "tier": "probable",
+      "basis": "Invented example: a source names the hall, the position is read from a plan.",
+      "sources": [
+       "S1",
+       "S2"
+      ]
+     },
+     "position": {
+      "level": 2,
+      "tolerance_m": 15,
+      "p": 0.7
+     },
+     "footprint": {
+      "level": 2
+     },
+     "height": {
+      "level": 3
+     },
+     "shape": {
+      "level": 3,
+      "p": 0.5
+     }
+    },
+    "+version_of": "EX1",
+    "+valid_from": {
+     "earliest": -100,
+     "latest": -50,
+     "evidence": "hypothesis",
+     "sources": [
+      "S1"
+     ],
+     "basis": "Invented example: a window, not a date read from a source."
+    },
+    "+valid_to": {
+     "earliest": 100,
+     "latest": 150,
+     "evidence": "hypothesis",
+     "sources": [
+      "S1"
+     ],
+     "basis": "Invented example: a window, not a date read from a source."
+    }
+   },
+   "geometry": []
+  },
+  "EX1~2": {
+   "type": "Building",
+   "attributes": {
+    "+name": "Example hall, phase 2",
+    "+kind": "building",
+    "+model_date": "example date",
+    "+footprint_ns_m": 20,
+    "+footprint_ew_m": 12,
+    "+height_m": 12,
+    "+shape": "box",
+    "+ref_asl_m": 50.0,
+    "+assessment": {
+     "object": {
+      "evidence": "documented",
+      "note": "a source describes the hall (invented).",
+      "p": 0.8,
+      "tier": "probable",
+      "basis": "Invented example: a source names the hall, the position is read from a plan.",
+      "sources": [
+       "S1",
+       "S2"
+      ]
+     },
+     "position": {
+      "level": 2,
+      "tolerance_m": 15,
+      "p": 0.7
+     },
+     "footprint": {
+      "level": 2
+     },
+     "height": {
+      "level": 3
+     },
+     "shape": {
+      "level": 3,
+      "p": 0.5
+     }
+    },
+    "+version_of": "EX1",
+    "+valid_from": {
+     "earliest": 100,
+     "latest": 150,
+     "evidence": "hypothesis",
+     "sources": [
+      "S1"
+     ],
+     "basis": "Invented example: a window, not a date read from a source."
+    },
+    "+valid_to": {
+     "earliest": 300,
+     "latest": 400,
+     "evidence": "hypothesis",
+     "sources": [
+      "S1"
+     ],
+     "basis": "Invented example: a window, not a date read from a source."
+    }
+   },
+   "geometry": []
+  }
+ }
+}

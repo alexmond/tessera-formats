@@ -10,6 +10,26 @@ Where the files sit in this repository. These notes are not versions: no file's 
 
 - 2026-12-09: One layout: the repository root holds only README.md, CHANGELOG.md, LICENSE, .github/ and model/. The 0.1.0 files moved unchanged into model/extensions/tessera/0.1.0/, model/schemas/0.1.0/ and model/docs/0.1.0/attributes.md, and the demo town in examples/ moved unchanged into model/examples/. Their old root addresses no longer answer; git history keeps them. This replaces the 0.2.0 entry's line that the 0.1.0 files stay at their old addresses. The frozen 0.1.0 Extension still names its old address inside, because its bytes never change. No new version: 0.2.0 is unchanged.
 
+## 0.3.0 (format 0.3.0), 2026-12-16
+
+- **Breaking**: The evidence about each object sits in one `+assessment` per object, one facet per fact (`object`, `position`, `footprint`, `height`, `shape` and the module facets), each facet the shared assessment type. The flat 0.2.0 names (`p_exists`, `p_tier`, `p_basis`, `evidence`, `position_level` and the others) are no longer declared.
+- **Breaking**: A structure's or part's own fields sit in one kind object named after its kind (`+temple`, `+street`, `+door`), without the kind prefix; the fields several kinds share are written once. An object carries at most one kind object, the one its `+kind` names.
+- **Breaking**: Dates use the shared dating type: `+dating` (a window of years, an evidence word, its sources) replaces `period_built` and `mosaic_date`, and a material record dates itself with its own `dating`.
+- **Breaking**: Heights are relative to each object's own reference level `+ref_asl_m` (`*_height_m`); the absolute `*_z_m` fields are gone.
+- **Breaking**: Each kind names its one CityJSON type, and `+kind` is closed per City Object type (the schemas check both). The Tessera core writes a mosaic or monument inside a building as a BuildingConstructiveElement under its building or room, a mosaic outside as an OtherConstruction grouped with its road or square in one CityObjectGroup, a cavea passage as a BuildingRoom under its theatre, and rooms in BuildingStorey objects under their building.
+- **Breaking**: `sources` is a list of source ids (`S12`) or `{id, at}` entries, never free text.
+- **Breaking**: Also gone beside the flat evidence names: `ai_found` (the sources register's `ai` and `P` entries and a facet's `by` say who made a judgement), `storey_level`, `portico_ground` and the output `floor_rule`.
+- Two JSON Schemas of 0.3.0, one per encoding, at model/schemas/0.3.0/ (CityJSON and GeoJSON), each `$id` the address it is served at. Beside them `format.json` holds the facts a validator needs that no schema says: the plan twins (checked as the object they copy), CityJSON's own attribute names, and for each kind its CityJSON type and the types (or kinds) its parent may have.
+- The GeoJSON encoding carries the same nesting as CityJSON (`assessment`, the kind objects, `dating`), with plain names.
+- The format stamp `tessera_format` is the format's name and version (`tessera`, `0.3.0`); the `v001` format id retires.
+- A second Extension, `tessera_temporal` 0.3.0, at model/extensions/tessera-temporal/0.3.0/: the version links of a time-based model (`+version_of`, `+valid_from`, `+valid_to`). A file that uses them names both Extensions.
+- The root property `+sources` (the sources register) is declared.
+- The Extension writes its dependent-field rules as Draft 7 `dependencies`, the form CityJSON validators read.
+- `BuildingStorey` and `LandUse` (kind `open_area`) carry attributes. New: `spolia` (yes or no) with its `spolia` facet, and `material_dating` beside `material`.
+- Publication copies name the Extension `tessera`, version 0.3.0, at model/extensions/tessera/0.3.0/tessera.ext.json.
+- The pages in model/docs/ and the examples in model/examples/ now describe 0.3.0; those of 0.2.0 stay in the repository's history (tag 0.2.0).
+- A new page, model/docs/rules.md, says in plain words what a file must keep beyond its schemas: the format rules, and the rules of the optional quality profile `tessera-quality` with their tolerances.
+
 ## 0.2.0 (format v001), 2026-12-08
 
 - **Breaking**: The Extension's `name` is `tessera` (it was `TesseraModel`). A CityJSON file names it in its `extensions` member as `tessera`; the old key is not written any more.
