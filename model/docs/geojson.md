@@ -24,6 +24,25 @@ This document says what a Tessera model file in GeoJSON holds: the evidence laye
   - [3.1. Root](#3-1-root)
   - [3.2. Features](#3-2-features)
 - [4. Feature properties](#4-feature-properties)
+  - [4.1. Identity and naming](#4-1-identity-and-naming)
+  - [4.2. Evidence and probability](#4-2-evidence-and-probability)
+  - [4.3. Dating](#4-3-dating)
+  - [4.4. Shape and footprint](#4-4-shape-and-footprint)
+  - [4.5. Heights and levels](#4-5-heights-and-levels)
+  - [4.6. Roofs](#4-6-roofs)
+  - [4.7. Streets and lines](#4-7-streets-and-lines)
+  - [4.8. Walls](#4-8-walls)
+  - [4.9. Links and references](#4-9-links-and-references)
+  - [4.10. Display](#4-10-display)
+  - [4.11. Interiors](#4-11-interiors)
+  - [4.12. Excavation](#4-12-excavation)
+  - [4.13. Materials](#4-13-materials)
+  - [4.14. Porticos](#4-14-porticos)
+  - [4.15. Plan from the 3D model](#4-15-plan-from-the-3d-model)
+  - [4.16. Time versions](#4-16-time-versions)
+  - [4.17. Kind objects: streets and squares](#4-17-kind-objects-streets-and-squares)
+  - [4.18. Kind objects: interiors and mosaics](#4-18-kind-objects-interiors-and-mosaics)
+  - [4.19. Kind objects: kinds from table rows](#4-19-kind-objects-kinds-from-table-rows)
 - [5. Validate a file](#5-validate-a-file)
 - [6. Versions](#6-versions)
 
@@ -86,7 +105,7 @@ A Tessera GeoJSON file:
 
 A file built by the Tessera core also has `name`, `metadata` and `tessera_format` (the format's name and version) at its root. The core's own checks read the stamp; the JSON Schema does not check it.
 
-```json
+```jsonc
 {
   "type": "FeatureCollection",
   "name": "demo-town",
@@ -107,7 +126,7 @@ Each feature:
 
 The demo town holds 5 features with these geometries: 2 `LineString`, 3 `Polygon`. One of them (its `assessment` cut to the `object` facet):
 
-```json
+```jsonc
 {
   "type": "Feature",
   "id": "demo-house",
@@ -117,9 +136,21 @@ The demo town holds 5 features with these geometries: 2 `LineString`, 3 `Polygon
     "id": "demo-house",
     "name": "Demo house",
     "kind": "building",
-    "dating": {"earliest": -100, "latest": 100, "evidence": "hypothesis", "sources": ["S0"], "basis": "DEMO, not data: an invented window"},
+    "dating": {
+      "earliest": -100,
+      "latest": 100,
+      "evidence": "hypothesis",
+      "sources": ["S0"],
+      "basis": "DEMO, not data: an invented window"
+    },
     "assessment": {
-      "object": {"evidence": "hypothesis", "sources": ["S0"], "p": 0.5, "basis": "DEMO, not data: invented object to test the pipeline", "tier": "possible"},
+      "object": {
+        "evidence": "hypothesis",
+        "sources": ["S0"],
+        "p": 0.5,
+        "basis": "DEMO, not data: invented object to test the pipeline",
+        "tier": "possible"
+      },
       ...
     },
     ...
@@ -132,122 +163,290 @@ The demo town holds 5 features with these geometries: 2 `LineString`, 3 `Polygon
 
 ## 4. Feature properties
 
-The keys a feature's `properties` may have, 112 in all. A row of type `object` named after a kind is that kind's own fields (its kind object). Each one's allowed values and evidence rule: [attributes.md](attributes.md).
+The keys a feature's `properties` may have, 112 in all. A row of type `object` named after a kind is that kind's own fields (its kind object). The keys are grouped by family below, one table each. **Meaning** is the first sentence of each one's description; the full text, its allowed values and its evidence rule: [attributes.md](attributes.md).
 
-| Key | Type | Unit | Module |
-|---|---|---|---|
-| `along_from_start_m` | number | metres | core |
-| `apse` | string | none | core |
-| `base_height_m` | number | metres | core |
-| `cityjson_type` | string | none | core |
-| `model_date` | string | none | core |
-| `disclaimer` | string | none | core |
-| `eave_height_m` | number | metres | core |
-| `embed_depth_m` | number | metres | core |
-| `external_ref` | object | none | core |
-| `footprint_across_m` | number | metres | core |
-| `footprint_along_m` | number | metres | core |
-| `footprint_ew_m` | number | metres | core |
-| `footprint_ns_m` | number | metres | core |
-| `ground_centre_asl_m` | number | metres | core |
-| `ground_max_asl_m` | number | metres | core |
-| `ground_min_asl_m` | number | metres | core |
-| `height_m` | number | metres | core |
-| `id` | string | none | core |
-| `kind` | string | none | core |
-| `layer` | string | none | core |
-| `legacy_id` | string | none | core |
-| `measuredHeight` | number | as CityJSON defines it | core |
-| `model` | string | none | core |
-| `moved_to_wall_m` | number | metres | core |
-| `name` | string | none | core |
-| `not_modelled` | string | none | core |
-| `notes` | string | none | core |
-| `dating` | object | none | core |
-| `radius_m` | number | metres | core |
-| `render_in_model` | boolean | none | core |
-| `rests_on` | string | none | core |
-| `within` | string | none | core |
-| `roof` | string | none | core |
-| `roofType` | string | as CityJSON defines it | core |
-| `roof_aisle_eave_height_m` | number | metres | core |
-| `roof_aisle_top_height_m` | number | metres | core |
-| `roof_apse_eave_height_m` | number | metres | core |
-| `roof_apse_top_height_m` | number | metres | core |
-| `roof_eave_height_m` | number | metres | core |
-| `roof_profile` | string | none | core |
-| `roof_rules` | string | none | core |
-| `segment` | integer | none | core |
-| `shape` | string | none | core |
-| `side` | string | none | core |
-| `slab_solids` | integer | none | core |
-| `cavea_parts` | array | none | core |
-| `street_segment` | string | none | core |
-| `street_side` | integer | none | core |
-| `supports` | string | none | core |
-| `surface_height_m` | number | metres | core |
-| `top_raised` | boolean | none | core |
-| `top_height_m` | number | metres | core |
-| `visible_in_panorama` | string | none | core |
-| `wall_segment` | string | none | core |
-| `water_height_m` | number | metres | core |
-| `width_m` | number | metres | core |
-| `buried_by_design` | boolean | none | core |
-| `ref_asl_m` | number | metres | core |
-| `assessment` | object | none | core |
-| `area_m2` | number | square metres | interiors |
-| `diameter_m` | number | metres | interiors |
-| `floor_height_m` | number | metres | interiors |
-| `front_wall` | string | none | interiors |
-| `inside_size_published` | string | none | interiors |
-| `interior_counts` | object | none | interiors |
-| `interior_lod` | string | none | interiors |
-| `raised_by_design` | boolean | none | interiors |
-| `section` | string | none | interiors |
-| `level_height_m` | number | metres | interiors |
-| `below_ground` | boolean | none | excavation |
-| `drawn_open` | boolean | none | excavation |
-| `drawn_open_wall_m` | number | metres | excavation |
-| `excavated` | string | none | excavation |
-| `colour_note` | string | none | materials |
-| `material` | string | none | materials |
-| `material_dating` | object | none | materials |
-| `material_mix` | array | none | materials |
-| `material_parts` | object | none | materials |
-| `material_surfaces` | object | none | materials |
-| `material_origin` | string | none | materials |
-| `spolia` | boolean | none | materials |
-| `colonnade` | string | none | porticos |
-| `portico_rules` | string | none | porticos |
-| `part_of` | string | none | plan3d |
-| `outline_of` | string | none | plan3d |
-| `corridor_of` | string | none | plan3d |
-| `version_of` | string | none | temporal |
-| `valid_from` | object | none | temporal |
-| `valid_to` | ['object', 'null'] | none | temporal |
-| `street` | object | none | core |
-| `square` | object | none | core |
-| `approach_road` | object | none | core |
-| `excluded_street` | object | none | core |
-| `door` | object | none | interiors |
-| `window` | object | none | interiors |
-| `niche` | object | none | interiors |
-| `stair` | object | none | interiors |
-| `pillar` | object | none | interiors |
-| `floors` | object | none | interiors |
-| `room` | object | none | interiors |
-| `mosaic` | object | none | mosaics |
-| `conduit` | object | none | conduit |
-| `exedra` | object | none | exedra |
-| `pavement` | object | none | pavement |
-| `platform` | object | none | platform |
-| `platform_base` | object | none | platform |
-| `retaining_wall` | object | none | retaining |
-| `stadium` | object | none | stadium |
-| `stoa` | object | none | stoa |
-| `temple` | object | none | temples |
-| `treasury` | object | none | temples |
-| `theatre` | object | none | theatre |
+<a id="4-1-identity-and-naming"></a>
+
+### 4.1. Identity and naming
+
+Which object this is: its id, name, kind and CityJSON type, the model it belongs to, an older id, the layer it sits in, its notes and the disclaimer.
+
+| Key | Type | Unit | Module | Meaning |
+|---|---|---|---|---|
+| `id` | string | none | core | Object id. |
+| `name` | string | none | core | Plain name of the object. |
+| `kind` | string | none | core | What the object is. |
+| `cityjson_type` | string | none | core | CityJSON type of the object, or 'none' if not exported. |
+| `model` | string | none | core | Model the file belongs to: a name and a release number such as urban-model-0.2.0 (an older name-v001 form is also read), or a demo model. |
+| `legacy_id` | string | none | core | Id in an older model or table, or empty. |
+| `layer` | string | none | core | Set only for objects outside the walls. |
+| `notes` | string | none | core | Free notes. |
+| `disclaimer` | string | none | core | The standard disclaimer text for the model. |
+
+<a id="4-2-evidence-and-probability"></a>
+
+### 4.2. Evidence and probability
+
+How sure the model is about the object: its evidence, one facet per fact, and the parts the sources name but the model does not draw.
+
+| Key | Type | Unit | Module | Meaning |
+|---|---|---|---|---|
+| `assessment` | object | none | core | The evidence about the object, one facet per fact (evidence about X sits at assessment.X). |
+| `not_modelled` | string | none | core | Parts known from the sources but not drawn. |
+
+<a id="4-3-dating"></a>
+
+### 4.3. Dating
+
+When: the date of the object, and the date the model is drawn for.
+
+| Key | Type | Unit | Module | Meaning |
+|---|---|---|---|---|
+| `dating` | object | none | core | When the object, or its material, dates from: the shared dating type (one name on every object). |
+| `model_date` | string | none | core | The model date: the date label the model is drawn for, not the date of the object. |
+
+<a id="4-4-shape-and-footprint"></a>
+
+### 4.4. Shape and footprint
+
+The object's size and shape in plan.
+
+| Key | Type | Unit | Module | Meaning |
+|---|---|---|---|---|
+| `shape` | string | none | core | Solid used for the mass. |
+| `footprint_ew_m` | number | metres | core | Footprint east-west (m). |
+| `footprint_ns_m` | number | metres | core | Footprint north-south (m). |
+| `footprint_along_m` | number | metres | core | Footprint along its street (m). |
+| `footprint_across_m` | number | metres | core | Footprint across its street (m). |
+| `width_m` | number | metres | core | Width of a street, square or wall (m); also the width of a doorway. |
+| `radius_m` | number | metres | core | Radius of a round object (m). |
+| `apse` | string | none | core | Which end the apse is at. |
+
+<a id="4-5-heights-and-levels"></a>
+
+### 4.5. Heights and levels
+
+The object's levels and heights: its reference level `ref_asl_m` above sea level, the heights measured from it, and the ground under it read from the terrain.
+
+| Key | Type | Unit | Module | Meaning |
+|---|---|---|---|---|
+| `ref_asl_m` | number | metres | core | The object's reference level (its ±0.00) above sea level (m): the one absolute level of an object. |
+| `base_height_m` | number | metres | core | Bottom of the solid, above (+) or below (-) the object's reference level ref_asl_m (m); negative under ground. |
+| `top_height_m` | number | metres | core | Top of the solid above the object's reference level ref_asl_m (m); on a massing object, its highest drawn point (with LoD 3 parts: theirs). |
+| `height_m` | number | metres | core | The object's own height (m): a mass's top above its reference level ref_asl_m. |
+| `measuredHeight` | number | as CityJSON defines it | core | Height of the mass above its base ground (m). |
+| `eave_height_m` | number | metres | core | Eave above the object's reference level ref_asl_m (m). |
+| `embed_depth_m` | number | metres | core | How far the solid sinks below the lowest ground (m). |
+| `top_raised` | boolean | none | core | True if the top was raised to clear the ground (the object's reference level ref_asl_m is then the raised level). |
+| `buried_by_design` | boolean | none | core | True for a part buried by design, left out of the burial test also in plain mode: a settled room's floor slab, a basin's pit and water, and a temple, treasury or stoa cut into the uphill ground (there the burial is held to the stated depth, temple.cut_depth_m or treasury.cut_depth_m). |
+| `surface_height_m` | number | metres | core | A mosaic's or a stream's surface above the level it lies on (m). |
+| `water_height_m` | number | metres | core | Water surface of a pool, from its rim (the pool's reference level ref_asl_m, m); negative below the rim. |
+| `ground_min_asl_m` | number | metres | core | Lowest ground under the object (m above sea level). |
+| `ground_centre_asl_m` | number | metres | core | Ground at the object's centre (m above sea level). |
+| `ground_max_asl_m` | number | metres | core | Highest ground under the object (m above sea level). |
+
+<a id="4-6-roofs"></a>
+
+### 4.6. Roofs
+
+The roof's form, its heights, and the roof rules used to draw it.
+
+| Key | Type | Unit | Module | Meaning |
+|---|---|---|---|---|
+| `roof` | string | none | core | Roof form. |
+| `roofType` | string | as CityJSON defines it | core | CityJSON's roof type. |
+| `roof_profile` | string | none | core | Roof rule used at level of detail 2 (LoD2). |
+| `roof_rules` | string | none | core | Roof rule parameters, as a JSON object written as a string. |
+| `roof_eave_height_m` | number | metres | core | Eave above the object's reference level ref_asl_m (m). |
+| `roof_aisle_eave_height_m` | number | metres | core | Aisle eave above the object's reference level ref_asl_m (m). |
+| `roof_aisle_top_height_m` | number | metres | core | Aisle roof top above the object's reference level ref_asl_m (m). |
+| `roof_apse_eave_height_m` | number | metres | core | Apse eave above the object's reference level ref_asl_m (m). |
+| `roof_apse_top_height_m` | number | metres | core | Apse roof top above the object's reference level ref_asl_m (m). |
+| `slab_solids` | integer | none | core | Number of roof-slab solids before the column solids. |
+
+<a id="4-7-streets-and-lines"></a>
+
+### 4.7. Streets and lines
+
+Where an object sits along a street or a line.
+
+| Key | Type | Unit | Module | Meaning |
+|---|---|---|---|---|
+| `street_segment` | string | none | core | Id of the street a portico belongs to. |
+| `street_side` | integer | none | core | Side of the street as a number: -1 west (left), 1 east (right). |
+| `side` | string | none | core | Side of the street. |
+| `along_from_start_m` | number | metres | core | Distance along the object's line from its start (m). |
+
+<a id="4-8-walls"></a>
+
+### 4.8. Walls
+
+Where an object sits on a wall: its wall stretch and piece.
+
+| Key | Type | Unit | Module | Meaning |
+|---|---|---|---|---|
+| `wall_segment` | string | none | core | Id of the wall stretch in the wall table. |
+| `segment` | integer | none | core | Piece number within a wall stretch. |
+| `moved_to_wall_m` | number | metres | core | How far a tower or gate was moved to sit on the wall (m). |
+
+<a id="4-9-links-and-references"></a>
+
+### 4.9. Links and references
+
+Links from one object to another, and to a record outside the model.
+
+| Key | Type | Unit | Module | Meaning |
+|---|---|---|---|---|
+| `rests_on` | string | none | core | Id of the object this one stands on. |
+| `supports` | string | none | core | Id of the object standing on this one (inverse of rests_on). |
+| `within` | string | none | core | Id of the object whose solid this one lies inside (a substructure in a built-up terrace or podium, e.g. a crypt below a church). |
+| `cavea_parts` | array | none | core | The records of a cavea site's own passages, flights, stairs and banisters: kind, id, name, notes, excavated, and the record's own assessment (a facet map: object, excavated, position, shape, height). |
+| `external_ref` | object | none | core | The object's record in an outside data set: label (the system, for example a cadastre), layer (optional) and id (a string or an integer). |
+
+<a id="4-10-display"></a>
+
+### 4.10. Display
+
+Whether and how prominently an object is drawn.
+
+| Key | Type | Unit | Module | Meaning |
+|---|---|---|---|---|
+| `render_in_model` | boolean | none | core | False for objects that did not stand at the model date (excluded). |
+| `visible_in_panorama` | string | none | core | How prominent the object is in the panorama renders. |
+
+<a id="4-11-interiors"></a>
+
+### 4.11. Interiors
+
+The inside of a building: wall groups, doors, pillars, floor slabs and rooms, with floor levels and pillar sections.
+
+| Key | Type | Unit | Module | Meaning |
+|---|---|---|---|---|
+| `area_m2` | number | square metres | interiors | Plan area of a room (m2), as drawn. |
+| `diameter_m` | number | metres | interiors | A round column's drawn diameter (m): published, else the drawn width; the table's diameter_basis says which. |
+| `floor_height_m` | number | metres | interiors | A room's floor above (+) or below (-) its building's reference level ref_asl_m (m). |
+| `front_wall` | string | none | interiors | The report's name for the wall a shop opens through, or 'not preserved'. |
+| `inside_size_published` | string | none | interiors | A room's inside size as the report gives it. |
+| `interior_counts` | object | none | interiors | Numbers of a building's LoD 3 parts: wall pieces, doorways, rooms, pillars. |
+| `interior_lod` | string | none | interiors | The building also has LoD 3 parts (its children); its own geometry stays the LoD 1.2 block. |
+| `raised_by_design` | boolean | none | interiors | The object stands above the ground by design. |
+| `section` | string | none | interiors | A pillar's cross-section: round (the default: a column, drawn as a 16-sided shaft), square (a pier, pilaster or square pillar) or octagonal. |
+| `level_height_m` | number | metres | interiors | A storey's principal level above its building's reference level ref_asl_m (m): on the ground storey the entrance room's floor. |
+
+<a id="4-12-excavation"></a>
+
+### 4.12. Excavation
+
+Whether a place is excavated, buildings drawn open, and objects whose published levels lie below today's ground.
+
+| Key | Type | Unit | Module | Meaning |
+|---|---|---|---|---|
+| `below_ground` | boolean | none | excavation | The object is below today's ground by its published levels (base_height_m and top_height_m from the report, not from the ground). |
+| `drawn_open` | boolean | none | excavation | Drawn open: an excavated or partly_excavated building with rooms (LoD 3) or a mosaic floor recorded inside, drawn without roof or solid block so its inside can be seen. |
+| `drawn_open_wall_m` | number | metres | excavation | Thickness of the open ring wall (m): parameters.open_wall_m, thinned to keep a mosaic of the building clear. |
+| `excavated` | string | none | excavation | Whether its remains were uncovered in a dig (excavated), partly (partly_excavated: the rest restored or extended), or not at all (not_excavated: known from texts, surveys or placed by a rule or hypothesis). |
+
+<a id="4-13-materials"></a>
+
+### 4.13. Materials
+
+What an object is made of, with a level and a basis, reused stone (spolia), provenance and mixed materials. A material needs its level and basis.
+
+| Key | Type | Unit | Module | Meaning |
+|---|---|---|---|---|
+| `colour_note` | string | none | materials | What a source says of the colour: a colour it gives, or its words about the colour. |
+| `material` | string | none | materials | What the object is made of: an id in the materials library. |
+| `material_dating` | object | none | materials | When the object's material (the plain field material) is dated: the shared dating type, with its open-end rule. |
+| `material_mix` | array | none | materials | A surface of mixed materials: each material with its share (0-1, or null when not given) and basis; the first is the object's material. |
+| `material_parts` | object | none | materials | A portico's materials by the role of its solids (base, shaft, capital, roof, architrave, beam, stylobate, floor ...); a role not listed, or null, is drawn grey. |
+| `material_surfaces` | object | none | materials | Materials of the object's faces where they differ from material (walls, floor, roof, paving, facing). |
+| `material_origin` | string | none | materials | Where the stone or other material came from (its source): local, imported, or a named quarry. |
+| `spolia` | boolean | none | materials | Members reused from an earlier building (reused older stone, spolia). |
+
+<a id="4-14-porticos"></a>
+
+### 4.14. Porticos
+
+Portico rules, what a portico height counts from, colonnade evidence and the paved width of a street.
+
+| Key | Type | Unit | Module | Meaning |
+|---|---|---|---|---|
+| `colonnade` | string | none | porticos | Colonnades along a street. |
+| `portico_rules` | string | none | porticos | Portico rule parameters, as a JSON object written as a string. |
+
+<a id="4-15-plan-from-the-3d-model"></a>
+
+### 4.15. Plan from the 3D model
+
+The GeoJSON plan seen from above a 3D model: parts that point to their building, outlines and corridors. Turns the GeoJSON side of the interiors fields on.
+
+| Key | Type | Unit | Module | Meaning |
+|---|---|---|---|---|
+| `part_of` | string | none | plan3d | For a LoD 3 part (plan_from_3d): id of the building it belongs to. |
+| `outline_of` | string | none | plan3d | For a block outline (kind outline, plan only): id of the building drawn in 3D by its LoD 3 parts. |
+| `corridor_of` | string | none | plan3d | For a street corridor (kind corridor, plan only): id of the street paved narrower (street.paved_width_m) than its width_m. |
+
+<a id="4-16-time-versions"></a>
+
+### 4.16. Time versions
+
+Time: the version links of a time-based model, version_of and the window valid_from / valid_to. Only version links and windows: the dated attributes are in the tessera Extension (its shared dating type).
+
+| Key | Type | Unit | Module | Meaning |
+|---|---|---|---|---|
+| `version_of` | string | none | temporal | The timeline site this object is a version of (an object version's id is `<object>~<version>`; an object with one version keeps its plain id). |
+| `valid_from` | object | none | temporal | The version's start, as a dating value: the window in which it began, with the version's own evidence word and the sources of the events that began it. |
+| `valid_to` | ['object', 'null'] | none | temporal | The version's end, as a dating value; null: the end is unknown (never 'still standing') and carries no dating. |
+
+<a id="4-17-kind-objects-streets-and-squares"></a>
+
+### 4.17. Kind objects: streets and squares
+
+A row named after a kind is that kind's own fields, kept in one member named after the kind. These are the street, square and road kinds, and the pavement inside a street.
+
+| Key | Type | Unit | Module | Meaning |
+|---|---|---|---|---|
+| `street` | object | none | core | A street of the city's street table, drawn as a road surface (CityJSON Road); this member holds its street fields. |
+| `square` | object | none | core | An open paved square of the city's street table (CityJSON TransportSquare); this member holds its square fields. |
+| `approach_road` | object | none | core | A road from the city's approach-road table (CityJSON Road); an end placed at a gate follows the gate when the gate moves. |
+| `excluded_street` | object | none | core | A street the evidence rules out: kept in the GeoJSON with its reasons, never drawn in the model (tier excluded). |
+| `pavement` | object | none | pavement | A raised strip inside a street, one solid |
+
+<a id="4-18-kind-objects-interiors-and-mosaics"></a>
+
+### 4.18. Kind objects: interiors and mosaics
+
+A row named after a kind is that kind's own fields, kept in one member named after the kind. These are the kinds of the interiors and mosaics modules.
+
+| Key | Type | Unit | Module | Meaning |
+|---|---|---|---|---|
+| `door` | object | none | interiors | The wall above a doorway |
+| `window` | object | none | interiors | A window: a hole in a wall from its sill to its head (sill marker or glazed frame) |
+| `niche` | object | none | interiors | The wall above and below a recess in a wall (a niche) |
+| `stair` | object | none | interiors | A stair between a ground room and its upper storey |
+| `pillar` | object | none | interiors | A pillar or column |
+| `floors` | object | none | interiors | Floor slabs and thresholds |
+| `room` | object | none | interiors | The space of a room (BuildingRoom) |
+| `mosaic` | object | none | mosaics | A mosaic floor, a surface just above the ground |
+
+<a id="4-19-kind-objects-kinds-from-table-rows"></a>
+
+### 4.19. Kind objects: kinds from table rows
+
+A row named after a kind is that kind's own fields, kept in one member named after the kind. These kinds come from table rows.
+
+| Key | Type | Unit | Module | Meaning |
+|---|---|---|---|---|
+| `conduit` | object | none | conduit | A conduit for water: the closed solid of the space of a channel along a trace (rectangle or arch section) or of a pit (prism or bell), buried, open or raised; no water and no masonry |
+| `exedra` | object | none | exedra | An exedra or half-disc base: a circular segment plan with an optional plinth, steps along its inner arc and a backing wall along its outer arc, one object of many solids |
+| `platform` | object | none | platform | A stepped platform: an open raised body with a level top, flights of steps (one or two, with a landing) and corner blocks, one object of many solids; walkable top and steps |
+| `platform_base` | object | none | platform | A platform row with walkable false (a monument base or an altar top): the same solids, solid to the walker |
+| `retaining_wall` | object | none | retaining | A retaining or terrace wall: a mitred closed solid along a trace and its returns, its base sunk into the ground, the top level or following a given slope |
+| `stadium` | object | none | stadium | A stadium: a running track, a bank of seat rows on each long side and an optional retaining wall, one object of many solids |
+| `stoa` | object | none | stoa | A stoa: steps, a single colonnade, a back wall, optional wooden back posts and a roof, one object of many solids |
+| `temple` | object | none | temples | A temple: steps, a ring of columns and an entablature, one object of many solids |
+| `treasury` | object | none | temples | A treasury: a small in-antis or prostyle building (walls, porch, entablature, gabled roof), one object of many solids |
+| `theatre` | object | none | theatre | A theatre: a flat orchestra, a gutter, stepped seat rows in two groups with a diazoma between, aisle stairs, one object of many solids |
 
 <a id="5-validate-a-file"></a>
 
