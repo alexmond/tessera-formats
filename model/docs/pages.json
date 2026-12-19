@@ -6,41 +6,209 @@
    "title": "Tessera model format: CityJSON",
    "slug": "cityjson",
    "order": 1,
-   "path": "model/docs/cityjson.md",
+   "path": "model/0.3.0/docs/cityjson.md",
    "hub_path": "/standard/model/cityjson/",
-   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/docs/cityjson.md"
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/0.3.0/docs/cityjson.md"
   },
   {
    "title": "Tessera model format: GeoJSON",
    "slug": "geojson",
    "order": 2,
-   "path": "model/docs/geojson.md",
+   "path": "model/0.3.0/docs/geojson.md",
    "hub_path": "/standard/model/geojson/",
-   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/docs/geojson.md"
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/0.3.0/docs/geojson.md"
   },
   {
    "title": "Tessera model format: CityJSON, GeoJSON and the timeline side by side",
    "slug": "comparison",
    "order": 3,
-   "path": "model/docs/comparison.md",
+   "path": "model/0.3.0/docs/comparison.md",
    "hub_path": "/standard/model/comparison/",
-   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/docs/comparison.md"
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/0.3.0/docs/comparison.md"
   },
   {
    "title": "Tessera model format: validation rules",
    "slug": "rules",
    "order": 4,
-   "path": "model/docs/rules.md",
+   "path": "model/0.3.0/docs/rules.md",
    "hub_path": "/standard/model/rules/",
-   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/docs/rules.md"
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/0.3.0/docs/rules.md"
   },
   {
    "title": "Tessera attribute reference",
    "slug": "attributes",
    "order": 5,
-   "path": "model/docs/attributes.md",
+   "path": "model/0.3.0/docs/attributes.md",
    "hub_path": "/standard/model/attributes/",
-   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/docs/attributes.md"
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/0.3.0/docs/attributes.md"
+  },
+  {
+   "title": "Tessera attributes: identity and naming",
+   "slug": "attributes-identity",
+   "order": 6,
+   "path": "model/0.3.0/docs/attributes-identity.md",
+   "hub_path": "/standard/model/attributes-identity/",
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/0.3.0/docs/attributes-identity.md"
+  },
+  {
+   "title": "Tessera attributes: evidence and probability",
+   "slug": "attributes-evidence",
+   "order": 7,
+   "path": "model/0.3.0/docs/attributes-evidence.md",
+   "hub_path": "/standard/model/attributes-evidence/",
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/0.3.0/docs/attributes-evidence.md"
+  },
+  {
+   "title": "Tessera attributes: dating",
+   "slug": "attributes-dating",
+   "order": 8,
+   "path": "model/0.3.0/docs/attributes-dating.md",
+   "hub_path": "/standard/model/attributes-dating/",
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/0.3.0/docs/attributes-dating.md"
+  },
+  {
+   "title": "Tessera attributes: shape and footprint",
+   "slug": "attributes-footprint",
+   "order": 9,
+   "path": "model/0.3.0/docs/attributes-footprint.md",
+   "hub_path": "/standard/model/attributes-footprint/",
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/0.3.0/docs/attributes-footprint.md"
+  },
+  {
+   "title": "Tessera attributes: heights and levels",
+   "slug": "attributes-heights",
+   "order": 10,
+   "path": "model/0.3.0/docs/attributes-heights.md",
+   "hub_path": "/standard/model/attributes-heights/",
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/0.3.0/docs/attributes-heights.md"
+  },
+  {
+   "title": "Tessera attributes: roofs",
+   "slug": "attributes-roofs",
+   "order": 11,
+   "path": "model/0.3.0/docs/attributes-roofs.md",
+   "hub_path": "/standard/model/attributes-roofs/",
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/0.3.0/docs/attributes-roofs.md"
+  },
+  {
+   "title": "Tessera attributes: streets and lines",
+   "slug": "attributes-streets",
+   "order": 12,
+   "path": "model/0.3.0/docs/attributes-streets.md",
+   "hub_path": "/standard/model/attributes-streets/",
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/0.3.0/docs/attributes-streets.md"
+  },
+  {
+   "title": "Tessera attributes: walls",
+   "slug": "attributes-walls",
+   "order": 13,
+   "path": "model/0.3.0/docs/attributes-walls.md",
+   "hub_path": "/standard/model/attributes-walls/",
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/0.3.0/docs/attributes-walls.md"
+  },
+  {
+   "title": "Tessera attributes: links and references",
+   "slug": "attributes-links",
+   "order": 14,
+   "path": "model/0.3.0/docs/attributes-links.md",
+   "hub_path": "/standard/model/attributes-links/",
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/0.3.0/docs/attributes-links.md"
+  },
+  {
+   "title": "Tessera attributes: display",
+   "slug": "attributes-display",
+   "order": 15,
+   "path": "model/0.3.0/docs/attributes-display.md",
+   "hub_path": "/standard/model/attributes-display/",
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/0.3.0/docs/attributes-display.md"
+  },
+  {
+   "title": "Tessera attributes: interiors",
+   "slug": "attributes-interiors",
+   "order": 16,
+   "path": "model/0.3.0/docs/attributes-interiors.md",
+   "hub_path": "/standard/model/attributes-interiors/",
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/0.3.0/docs/attributes-interiors.md"
+  },
+  {
+   "title": "Tessera attributes: excavation",
+   "slug": "attributes-excavation",
+   "order": 17,
+   "path": "model/0.3.0/docs/attributes-excavation.md",
+   "hub_path": "/standard/model/attributes-excavation/",
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/0.3.0/docs/attributes-excavation.md"
+  },
+  {
+   "title": "Tessera attributes: materials",
+   "slug": "attributes-materials",
+   "order": 18,
+   "path": "model/0.3.0/docs/attributes-materials.md",
+   "hub_path": "/standard/model/attributes-materials/",
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/0.3.0/docs/attributes-materials.md"
+  },
+  {
+   "title": "Tessera attributes: porticos",
+   "slug": "attributes-porticos",
+   "order": 19,
+   "path": "model/0.3.0/docs/attributes-porticos.md",
+   "hub_path": "/standard/model/attributes-porticos/",
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/0.3.0/docs/attributes-porticos.md"
+  },
+  {
+   "title": "Tessera attributes: plan from the 3D model",
+   "slug": "attributes-plan3d",
+   "order": 20,
+   "path": "model/0.3.0/docs/attributes-plan3d.md",
+   "hub_path": "/standard/model/attributes-plan3d/",
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/0.3.0/docs/attributes-plan3d.md"
+  },
+  {
+   "title": "Tessera attributes: time versions",
+   "slug": "attributes-temporal",
+   "order": 21,
+   "path": "model/0.3.0/docs/attributes-temporal.md",
+   "hub_path": "/standard/model/attributes-temporal/",
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/0.3.0/docs/attributes-temporal.md"
+  },
+  {
+   "title": "Tessera attributes: kind objects: streets and squares",
+   "slug": "attributes-kinds-streets",
+   "order": 22,
+   "path": "model/0.3.0/docs/attributes-kinds-streets.md",
+   "hub_path": "/standard/model/attributes-kinds-streets/",
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/0.3.0/docs/attributes-kinds-streets.md"
+  },
+  {
+   "title": "Tessera attributes: kind objects: interiors and mosaics",
+   "slug": "attributes-kinds-inside",
+   "order": 23,
+   "path": "model/0.3.0/docs/attributes-kinds-inside.md",
+   "hub_path": "/standard/model/attributes-kinds-inside/",
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/0.3.0/docs/attributes-kinds-inside.md"
+  },
+  {
+   "title": "Tessera attributes: kind objects: kinds from table rows",
+   "slug": "attributes-kinds-tables",
+   "order": 24,
+   "path": "model/0.3.0/docs/attributes-kinds-tables.md",
+   "hub_path": "/standard/model/attributes-kinds-tables/",
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/0.3.0/docs/attributes-kinds-tables.md"
+  },
+  {
+   "title": "Tessera attributes: assessment facets",
+   "slug": "attributes-facets",
+   "order": 25,
+   "path": "model/0.3.0/docs/attributes-facets.md",
+   "hub_path": "/standard/model/attributes-facets/",
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/0.3.0/docs/attributes-facets.md"
+  },
+  {
+   "title": "Tessera attributes: shared types",
+   "slug": "attributes-types",
+   "order": 26,
+   "path": "model/0.3.0/docs/attributes-types.md",
+   "hub_path": "/standard/model/attributes-types/",
+   "github_url": "https://github.com/alexmond/tessera-formats/blob/main/model/0.3.0/docs/attributes-types.md"
   }
  ]
 }

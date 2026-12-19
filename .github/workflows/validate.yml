@@ -32,7 +32,7 @@ jobs:
           import json, os, subprocess, sys
           jar = os.path.join(os.environ["RUNNER_TEMP"], "tessera-tools-0.1.0.jar")
           bad = 0
-          for f, exts in [("model/extensions/tessera/0.3.0/examples/demo-town.city.json", ["model/extensions/tessera/0.3.0/tessera.ext.json"]), ("model/examples/demo-town.city.json", ["model/extensions/tessera/0.3.0/tessera.ext.json"]), ("model/extensions/tessera-temporal/0.3.0/examples/time-example.city.json", ["model/extensions/tessera/0.3.0/tessera.ext.json", "model/extensions/tessera-temporal/0.3.0/tessera-temporal.ext.json"]), ("model/extensions/tessera/0.1.0/examples/demo-town.city.json", ["model/extensions/tessera/0.1.0/tessera.ext.json"]), ("model/extensions/tessera/0.2.0/examples/demo-town.city.json", ["model/extensions/tessera/0.2.0/tessera.ext.json"])]:
+          for f, exts in [("model/extensions/tessera/0.3.0/examples/demo-town.city.json", ["model/extensions/tessera/0.3.0/tessera.ext.json"]), ("model/0.3.0/examples/demo-town.city.json", ["model/extensions/tessera/0.3.0/tessera.ext.json"]), ("model/extensions/tessera-temporal/0.3.0/examples/time-example.city.json", ["model/extensions/tessera/0.3.0/tessera.ext.json", "model/extensions/tessera-temporal/0.3.0/tessera-temporal.ext.json"]), ("model/extensions/tessera/0.1.0/examples/demo-town.city.json", ["model/extensions/tessera/0.1.0/tessera.ext.json"]), ("model/extensions/tessera/0.2.0/examples/demo-town.city.json", ["model/extensions/tessera/0.2.0/tessera.ext.json"])]:
               args = ["java", "-jar", jar, f, "--only", "cjval", "--report"]
               for e in exts:
                   args += ["-e", e]
@@ -53,7 +53,7 @@ jobs:
           import json, sys
           from jsonschema import Draft202012Validator
           bad = 0
-          for f, schema in [("model/examples/demo-town.city.json", "model/schemas/0.3.0/tessera-model.cityjson.schema.json"), ("model/examples/demo-town.geojson", "model/schemas/0.3.0/tessera-model.geojson.schema.json")]:
+          for f, schema in [("model/0.3.0/examples/demo-town.city.json", "model/schemas/0.3.0/tessera-model.cityjson.schema.json"), ("model/0.3.0/examples/demo-town.geojson", "model/schemas/0.3.0/tessera-model.geojson.schema.json"), ("model/0.2.0/examples/demo-town.city.json", "model/schemas/0.2.0/tessera-model.cityjson.schema.json"), ("model/0.2.0/examples/demo-town.geojson", "model/schemas/0.2.0/tessera-model.geojson.schema.json"), ("model/0.1.0/examples/demo-town.city.json", "model/schemas/0.1.0/tessera-model-v001.schema.json"), ("model/0.1.0/examples/demo-town.geojson", "model/schemas/0.1.0/tessera-model-v001.schema.json")]:
               validator = Draft202012Validator(json.load(open(schema, encoding="utf-8")))
               errors = list(validator.iter_errors(json.load(open(f, encoding="utf-8"))))
               print(f, "valid" if not errors else f"INVALID ({len(errors)} errors)")
